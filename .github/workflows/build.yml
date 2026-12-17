@@ -3,7 +3,7 @@ name: Build Meteor Client
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main]
 
 permissions:
   contents: read
@@ -15,10 +15,11 @@ jobs:
       - name: Checkout builder repository
         uses: actions/checkout@v4
 
-      - name: Checkout Meteor Client source
+      - name: Checkout ZIP source revision
         uses: actions/checkout@v4
         with:
           repository: MeteorDevelopment/meteor-client
+          ref: 46e18de44e9c1eb6ca892ce1b8897b3db3c58e97
           path: source
 
       - name: Set up Java
